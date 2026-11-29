@@ -1,0 +1,13 @@
+sample,spec,theta,se,t,n_units
+delivered,crisis: DR-DiD with pre-period spread in X,0.129542,0.071987,1.799522,587
+delivered,stacked FE OLS (paper eq. 5),0.114537,0.058115,1.970864,587
+delivered,"crisis: stacked FE OLS, cohort x year x pre-spread x n_states cells",0.144895,0.052524,2.758623,587
+delivered,R&D split: low R&D intensity,0.038484,0.084749,0.454095,456
+delivered,R&D split: high R&D intensity,0.405871,0.0843,4.814611,131
+delivered,R&D split: high minus low,0.367387,0.105218,3.491665,587
+headline,crisis: DR-DiD with pre-period spread in X,0.124051,0.085912,1.443943,526
+headline,stacked FE OLS (paper eq. 5),0.137043,0.064699,2.118149,526
+headline,"crisis: stacked FE OLS, cohort x year x pre-spread x n_states cells",0.152302,0.063364,2.40361,526
+headline,R&D split: low R&D intensity,0.078442,0.165703,0.473389,411
+headline,R&D split: high R&D intensity,0.38539,0.085035,4.53214,115
+headline,R&D split: high minus low,0.306948,0.10895,2.81732,526

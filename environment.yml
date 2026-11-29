@@ -1,0 +1,20 @@
+name: cr-dml
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.14
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn<1.10   # dml_cr "logit" uses LogisticRegressionCV(penalty=), removed in 1.10
+  - matplotlib
+  - seaborn
+  - pyarrow
+  - jupyter
+  - ipykernel
+  - nbstripout
+  - pip
+  - pip:
+      - doubleml==0.11.4
+      - pyfixest==0.70.0   # report_stack_contamination.py reads fit._N
