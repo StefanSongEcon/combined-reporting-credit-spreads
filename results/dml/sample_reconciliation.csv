@@ -1,0 +1,6 @@
+estimate,all_theta,all_se,clean_theta,clean_se,source
+DML DR-DiD (auto),0.127136,0.078,0.128212,0.089838,robustness.csv; learner_grid_headline.csv
+Stacked FE OLS (paper eq. 5),0.114537,0.058115,0.137043,0.064699,clean_sample_checks.csv
+"Without the 2006 Texas cohort, DML",0.201272,0.077677,0.146382,0.091419,results/crisis_tests.csv; robustness.csv
+Crisis-control FE,0.144895,0.052524,0.152302,0.063364,clean_sample_checks.csv
+R&D high minus low (exploratory),0.367387,0.105218,0.306948,0.10895,clean_sample_checks.csv
