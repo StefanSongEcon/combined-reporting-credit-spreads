@@ -13,3 +13,11 @@ results/*.log
 results/run_log.txt
 __pycache__/
 .DS_Store
+
+# DML extension: derived data, notebook figures and checkpoints (WRDS-derived, row-level)
+data/derived/
+*.parquet
+notebooks/figures/
+.ipynb_checkpoints/
+notebooks/executed/
+coauthor_data/
