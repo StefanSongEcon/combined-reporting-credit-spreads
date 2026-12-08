@@ -4,8 +4,8 @@ Written by `scripts/control_graph.py`; do not edit. The verdicts follow from the
 
 ## Answers
 
-- **Current specification: not valid.** The 21 controls with industry and cohort indicators leave an open path: `D <- Foot -> Later -> dY`. Treated units are not screened on footprint in states that adopt later inside the window, and the screen on control units can miss firms that a later cohort counts as treated. The specification also lacks the credit rating and the tax changes in the firm's other footprint states.
-- **Recommended specification: valid under the maintained edges.** Apply the later-adoption rule to both groups (drop units exposed to another adoption inside their own window), keep the current controls, and add the two missing ones.
+- **Current specification: not valid.** The 21 controls with industry and cohort indicators leave an open path: `D <- Foot -> Later -> dY`. Unlike control units, treated units are not screened on footprint in states that adopt later inside the window. The specification also lacks the credit rating and the tax changes in the firm's other footprint states.
+- **Recommended specification: valid under the maintained edges.** Apply the later-adoption rule to both groups (drop units exposed to another adoption inside their own window; control units already meet it on their footprint before enactment), keep the current controls, and add the two missing ones.
   - Required: industry and cohort indicators (`Ind`); accounting ratios, size and age (`XF`); market leverage and market-to-book (`XM`); remaining bond maturity (`Mat`); number of bonds and trading volume (`Liq`); footprint-weighted unemployment and GDP growth (`Econ`); footprint-weighted corporate tax rate (`CIT`); credit rating measured before the pre-period window (`Rating`); tax changes during the window in the firm's other footprint states (`OthTax`).
   - Optional: footprint in states with combined reporting before 1990 (`CR90`); number of footprint states (`Nst`).
   - Forbidden: footprint-weighted house-price change (`HPrice`); pre-period mean of the log spread (`Ypre`).
@@ -33,7 +33,7 @@ Each assumption rules out the edges marked `threat` in `edges.csv`. Dropping it 
 | A5 | the market, liquidity and rating controls do not share the transitory shock in pre-period spreads | no valid set of controls | open path: `D <- Foot <- alpha -> Liq <- eps_pre -> dY` |
 | A6 | the package does not move local house prices | unchanged | valid |
 
-No choice of controls can replace A1 to A5. A6 does not change the verdicts.
+None of the candidate controls can replace A1 to A5. A6 does not change the verdicts.
 
 ## Changing one edge
 

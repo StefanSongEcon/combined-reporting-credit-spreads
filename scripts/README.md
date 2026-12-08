@@ -15,9 +15,9 @@ root). Row-level output goes only to the git-ignored `data/derived/`; the files 
 | `clean_sample_checks.py` | Do the crisis-control specification and the R&D-intensity split survive dropping firms treated in an earlier cohort? Reproduces the delivered-sample values in `results/crisis_tests.csv` and `results/heterogeneity.csv` first and stops if they differ. | `results/dml/clean_sample_checks.csv` (aggregates) |
 | `emit_readme.py` | Writes the README findings block from the aggregate results; each qualitative sentence is asserted against the numbers, and a rerun gives byte-identical files. | `README.md` (between the findings markers), `results/dml/readme_numbers.csv`, `results/dml/att_dynamic.png`, `results/dml/sample_reconciliation.{csv,md}` (all delivered units vs the clean-unit sample; a record, not shown in the README) |
 | `control_graph.py` | Which controls does the causal graph require, allow or rule out, and which assumptions drive each verdict? Standard library only, no data. | `results/controls/edges.csv`, `roles.csv`, `graph_check.md` |
-| `control_sets.py` | Step 1 of the control comparison: the effect in years 2, 3 and 4 and on average, under twelve control sets and 20 placebo sets, with random forests in every row. | `data/derived/controls/*.npz` (row-level, git-ignored) |
+| `control_sets.py` | Step 1 of the control comparison: the effect in years 2, 3 and 4 and on average, under eleven control sets, four sample rules for later adoptions and 20 placebo sets, with random forests in every row. | `data/derived/controls/*.npz` (row-level, git-ignored) |
 | `control_report.py` | Step 2: which changes of the control set move the estimate by more than estimation noise? Stops unless the current set reproduces the published estimates. | `results/controls/control_sets.csv`, `placebo.csv`, `control_sets.png`, `README.md` |
-| `test_controls.py` | Does the comparison compute what it claims? Column lists, same units across sets, omitted-variable bias and paired SE on synthetic data, published columns. | none |
+| `test_controls.py` | Does the comparison compute what it claims? Column lists, same units across sets, the later-adoption rules, omitted-variable bias and paired SE on synthetic data, published columns. | none |
 
 Run order, from the repo root:
 

@@ -1,7 +1,7 @@
-"""Estimates the effect on spreads under twelve control sets, and the noise of such comparisons.
+"""Estimates the effect on spreads under eleven control sets and four sample rules, and the noise of such comparisons.
 
 Question  How do the estimates move when one group of controls is dropped, when all are dropped, when the
-          pre-period spread is added, or when units exposed to a later adoption leave the sample?
+          pre-period spread is added, or when firms exposed to a later adoption leave the sample?
 Reads     data/derived/dml_panel.parquet (scripts/build_dml_dataset.py)
 Writes    data/derived/controls/*.npz   row-level influence functions, git-ignored
 Run       python scripts/control_sets.py [row ...]   (default: every row and placebo draw; about 2 hours in one
@@ -12,7 +12,13 @@ Targets   k2, k3, k4: log spread in year 2, 3, 4 minus the year before enactment
 Estimator dml_cr.dr_did_att, unchanged: 5 firm-grouped folds, 10 repetitions, seed 0, random forests for both nuisance
           models in every row, so that only the controls vary.
 Placebo   A copy of a real group of controls, with its rows permuted jointly across units, is added to the current set.
-          It carries no information, so the true change in the estimate is zero; what is left is estimation noise.
+          It carries no information, so the true change in the target is zero; what is left is estimation noise.
+Later     later_none, later_5pct: drop treated units with any, or more than 5%, frozen footprint in states that adopt
+adoption  after the unit's own cohort, up to its last observed year (at most year 4). dml_cr.build_stack_frozen already
+          requires zero of this footprint for control units. later_by_year: for year k, drop treated units with any
+          such footprint in states that have adopted by year k, so that being kept does not depend on leaving the data
+          after year k; it has no average effect. later_cohort: drop units of either group whose firm is
+          treated in a later cohort; it uses footprint measured up to that later cohort.
 """
 from __future__ import annotations
 
@@ -45,25 +51,41 @@ GROUPS = {"accounting": ["size", "book_lev", "roa", "cash_at", "rd_at", "capx_at
           "state_tax": ["nw_tax_rate"],
           "optional": ["nw_pre1990_cr", "n_states"],
           "industry": []}                     # industry dummies, added by dml_cr.design_matrix
-ROWS = ["current", *(f"drop_{g}" for g in GROUPS), "none", "plus_pre_spread", "later_rule"]
+# sample rules, with the largest later footprint kept
+SAMPLE_ROWS = {"later_cohort": None, "later_none": 0.0, "later_by_year": 0.0, "later_5pct": 0.05}
+ROWS = ["current", *(f"drop_{g}" for g in GROUPS), "none", "plus_pre_spread", *SAMPLE_ROWS]
 PLACEBOS = [f"placebo_{g}_{i:02d}" for g in ("liquidity", "accounting") for i in range(10)]
 AUTO = ["current", "plus_pre_spread"]         # refitted with the published learner choice, as a reproduction check
 
 
 def later_units(panel: pd.DataFrame) -> set:
-    """Units of either group whose firm is treated in a cohort c' with c < c' <= c + 4. This is the part of the
-    later-adoption rule that the data in hand allow; the full rule needs each firm's footprint by state."""
+    """Units of either group whose firm is treated in a cohort c' with c < c' <= c + 4."""
     u = unit_table(panel)
     treated = u[u.D == 1].groupby("firm").cohort.apply(set).to_dict()
     flag = [any(c < c2 <= c + WINDOW_POST for c2 in treated.get(f, ())) for f, c in zip(u.firm, u.cohort)]
     return set(u.unit[np.asarray(flag, bool)])
 
 
+def later_footprint(st: pd.DataFrame) -> pd.Series:
+    """Frozen footprint of each unit in states that adopt after its cohort, up to its last observed year. A is the
+    frozen footprint in all states that have adopted by the year, share_Se the part in the unit's own cohort, and
+    clean units have none in earlier adopters. A is zero for control units, whose later footprint is zero."""
+    p = st[st.post == 1]
+    return (p.A - p.share_Se).groupby(p.unit).max()
+
+
+def row_targets(row: str) -> list[str]:
+    return [t for t in TARGETS if not (row == "later_by_year" and t == "avg")]
+
+
 def tables(panel: pd.DataFrame, row: str, target: str) -> pd.DataFrame:
     """Unit table of one target for one row, on the clean-unit sample."""
     st = da.sample(panel, "headline")
-    if row == "later_rule":
+    if row == "later_cohort":
         st = st[~st.unit.isin(later_units(panel))]
+    elif row in SAMPLE_ROWS:
+        f = later_footprint(st[st.rel_time <= TARGETS[target]] if row == "later_by_year" else st)
+        st = st[~st.unit.isin(f.index[f > SAMPLE_ROWS[row] + 1e-9])]
     ld = unit_table(st, k=TARGETS[target])
     if row.startswith("placebo_"):
         _, group, draw = row.split("_")
@@ -132,7 +154,7 @@ def main(rows: list[str]) -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     panel, s = da.load_panel(), stamp()
     for row in rows or ROWS + PLACEBOS:
-        jobs = [(t, LEARNER, f"{row}__{t}") for t in TARGETS]
+        jobs = [(t, LEARNER, f"{row}__{t}") for t in row_targets(row)]
         if row in AUTO:
             jobs.append(("avg", "auto", f"{row}__avg_auto"))
         for target, learner, name in jobs:

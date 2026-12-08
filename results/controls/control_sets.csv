@@ -10,6 +10,9 @@ drop_optional,Without pre-1990 exposure and number of states,526,0.294393,0.0633
 drop_industry,Without industry,526,0.308130,0.092289,-0.001162,0.012828,-0.026304,0.023980,no detectable difference,0.125948,0.086019,0.002099,0.014571,-0.026460,0.030657,no detectable difference,0.818000,0.082000,53
 none,No controls (cohort only),526,0.214096,0.081348,-0.095196,0.084323,-0.260466,0.070075,no detectable difference,0.118338,0.065501,-0.005511,0.079423,-0.161177,0.150155,no detectable difference,0.716000,0.055000,76
 plus_pre_spread,With pre-period spread (sensitivity only),526,0.321516,0.090217,0.012224,0.014851,-0.016882,0.041331,no detectable difference,0.104043,0.083795,-0.019807,0.019699,-0.058417,0.018803,no detectable difference,0.817000,0.169000,52
-later_rule,"Current controls, later-adoption rule",506,0.287482,0.087035,-0.021810,0.030675,-0.081932,0.038312,no detectable difference,0.110937,0.082840,-0.012912,0.038022,-0.087435,0.061610,no detectable difference,0.830000,0.026000,57
+later_cohort,Without firms treated in a later cohort,506,0.287482,0.087035,-0.021810,0.030675,-0.081932,0.038312,no detectable difference,0.110937,0.082840,-0.012912,0.038022,-0.087435,0.061610,no detectable difference,0.830000,0.026000,57
+later_none,Treated firms with no observed later footprint,297,0.219250,0.080741,-0.090042,0.064918,-0.217278,0.037194,no detectable difference,0.069353,0.075673,-0.054496,0.051147,-0.154743,0.045750,no detectable difference,0.756000,0.049000,74
+later_by_year,Treated firms with no later adoption by that year,,0.225280,0.078765,-0.084012,0.060951,-0.203473,0.035450,no detectable difference,,,,,,,,,,
+later_5pct,Treated firms with at most 5% later footprint,397,0.240344,0.082072,-0.068948,0.050612,-0.168146,0.030251,no detectable difference,0.130088,0.087648,0.006238,0.041882,-0.075850,0.088326,no detectable difference,0.808000,0.042000,55
 plus_rating,With credit rating before the window,,,,,,,,not estimable with the data in hand,,,,,,,not estimable with the data in hand,,,
 plus_other_tax,With tax changes in other footprint states,,,,,,,,not estimable with the data in hand,,,,,,,not estimable with the data in hand,,,

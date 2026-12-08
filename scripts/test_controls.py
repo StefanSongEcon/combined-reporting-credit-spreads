@@ -27,7 +27,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 def test_columns() -> None:
     cols = [c for g in cs.GROUPS.values() for c in g]
     check("groups split the 21 controls without overlap", sorted(cols) == sorted(cs.X_RAW) and len(set(cols)) == 21)
-    check("twelve rows", len(cs.ROWS) == 12)
+    check("eleven control sets and four sample rules", len(cs.ROWS) == 15 and len(cs.SAMPLE_ROWS) == 4)
     panel = cs.da.load_panel()
     ld = cs.tables(panel, "current", "avg")
     n_coh = ld.cohort.nunique() - 1
@@ -48,6 +48,35 @@ def test_columns() -> None:
         q = cs.tables(panel, "placebo_accounting_03", "avg").set_index("unit").loc[p.index]
         c = [c for c in p if c.startswith("plc_")]
         check(f"placebo columns use one permutation for every year: {target}", len(c) == 11 and p[c].equals(q[c]))
+
+
+def test_later() -> None:
+    panel = cs.da.load_panel()
+    st = cs.da.sample(panel, "headline")
+    tr, co = st[st.D == 1], st[st.D == 0]
+    check("dose A is zero before enactment and for control units",
+          (tr.A[tr.post == 0] == 0).all() and (co.A == 0).all() and (co.share_Se == 0).all())
+    y0 = tr[tr.rel_time == 0]
+    check("dose A equals the own-cohort footprint in the enactment year", np.allclose(y0.A, y0.share_Se, rtol=0, atol=1e-12))
+    f, D = cs.later_footprint(st), st.groupby("unit").D.first()
+    check("later footprint: every unit has one, never negative, zero for control units",
+          set(f.index) == set(D.index) and f.min() > -1e-12 and (f[D[D == 0].index] == 0).all())
+    base = cs.tables(panel, "current", "avg")
+    for row, cut in (("later_none", 0.0), ("later_5pct", 0.05)):
+        ld = cs.tables(panel, row, "avg")
+        check(f"{row} keeps every control unit and exactly the treated units within the limit",
+              set(ld.unit) == set(base.unit[base.unit.map(f) <= cut + 1e-9]) and (ld.D == 0).sum() == (base.D == 0).sum())
+    for k in (2, 3, 4):
+        cur, by = cs.tables(panel, "current", f"k{k}"), cs.tables(panel, "later_by_year", f"k{k}")
+        now = st[st.rel_time == k].set_index("unit")
+        check(f"later_by_year, year {k}: keeps every unit of the current sample with no later adoption by that year",
+              set(by.unit) == {u for u in cur.unit if now.A[u] - now.share_Se[u] <= 1e-9} and (by.D == 0).sum() == (cur.D == 0).sum())
+        ld = cs.tables(panel, "later_none", f"k{k}")
+        check(f"later_none, year {k}: part of later_by_year, and equal to it in year 4",
+              set(ld.unit) < set(by.unit) if k < 4 else set(ld.unit) == set(by.unit))
+        yr = tr[(tr.rel_time == k) & tr.unit.isin(ld.unit[ld.D == 1])]
+        check(f"later_none, year {k}: no treated unit has footprint in a state that adopted later, by that year",
+              len(yr) == (ld.D == 1).sum() and np.allclose(yr.A, yr.share_Se, rtol=0, atol=1e-9))
 
 
 def synthetic(rng: np.random.Generator, n_firms: int = 200) -> pd.DataFrame:
@@ -99,5 +128,6 @@ def test_reading() -> None:
 
 if __name__ == "__main__":
     test_columns()
+    test_later()
     test_reading()
     test_paired()

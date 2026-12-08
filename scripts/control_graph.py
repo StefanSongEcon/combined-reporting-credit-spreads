@@ -31,8 +31,8 @@ TREAT, OUT = "D", "dY"
 CANDIDATES = ["Ind", "XF", "XM", "Mat", "Liq", "Econ", "CIT", "CR90", "Nst", "Rating", "HPrice", "OthTax", "Ypre"]
 CURRENT_Z = {"Ind", "XF", "XM", "Mat", "Liq", "Econ", "CIT", "CR90", "Nst"}
 CURRENT_R = {"Sel"}
-# Later is a sample rule (units with Later > 0 are dropped in both groups), not a control: too few control
-# units are exposed to adjust for it.
+# Later is a sample rule (units with Later > 0 are dropped in both groups), not a control: the sample holds no control
+# unit with Later > 0, so there is nothing to compare exposed treated units with.
 REC_R = {"Sel", "Later"}
 
 NODES = {  # symbol: (meaning, observed)
@@ -228,13 +228,12 @@ ROLE_TEXT = {
              "pre-period spreads.", PRE, "in hand; sensitivity check only"),
 }
 NEW_VARIABLES = {"Ind": "industry; cohort", "Ypre": "pre_y"}  # blocks outside FIRM_X and STATE_X that have code names
-LATER_ROW = ("Later", "none yet", "later-adoption rule: drop units exposed to another adoption inside their own window",
+LATER_ROW = ("Later", "A minus share_Se", "later-adoption rule: drop units exposed to another adoption inside their own window",
              "sample rule", "no",
              "Later adoptions are treatments too and depend on the same footprint, so exposed units leave both the "
-             "treated and the control group; the current sample screens control units only, and that screen can miss some.",
+             "treated and the control group; the current sample already requires this of control units, not of treated units.",
              "footprint measured before c; adoptions from c+1 to c+4",
-             "not in hand; needs the firm-by-state exposure file; interim proxy: the firm is treated in a later "
-             "cohort inside the window")
+             "in hand up to each treated unit's last observed year; the firm-by-state exposure file would complete it")
 
 
 # ---------- graph helpers ----------
@@ -550,13 +549,12 @@ def summary(res):
         "the last table.", "",
         "## Answers", "",
         f"- **Current specification: not valid.** The {len(res['controls'])} controls with industry and cohort "
-        f"indicators leave an {code(m['current'][1])}. Treated units are not screened on footprint in states that "
-        "adopt later inside the window, and the screen on control units can miss firms that a later cohort counts as "
-        "treated. The specification also lacks the credit rating and the tax changes in the "
-        "firm's other footprint states.",
+        f"indicators leave an {code(m['current'][1])}. Unlike control units, treated units are not screened on "
+        "footprint in states that adopt later inside the window. The specification also lacks the credit rating and the "
+        "tax changes in the firm's other footprint states.",
         "- **Recommended specification: valid under the maintained edges.** Apply the later-adoption rule to both "
-        "groups (drop units exposed to another adoption inside their own window), keep the current controls, and add "
-        "the two missing ones.",
+        "groups (drop units exposed to another adoption inside their own window; control units already meet it on "
+        "their footprint before enactment), keep the current controls, and add the two missing ones.",
         f"  - Required: {listed('required')}.",
         f"  - Optional: {listed('optional')}.",
         f"  - Forbidden: {listed('forbidden')}.",
@@ -578,7 +576,7 @@ def summary(res):
         ok, why = x["recommended"]
         lines.append(f"| {k} | {meaning} | {'no valid set of controls' if x['n_valid'] == 0 else 'unchanged'} | "
                      f"{'valid' if ok else code(why)} |")
-    lines += ["", "No choice of controls can replace A1 to A5. A6 does not change the verdicts.", "",
+    lines += ["", "None of the candidate controls can replace A1 to A5. A6 does not change the verdicts.", "",
               "## Changing one edge", "",
               f"Of {res['n_flips']} single-edge changes, {len(lost)} leave no valid set of controls and {len(moved)} "
               "change the role of some controls while the recommended specification stays valid. The rest change no "
