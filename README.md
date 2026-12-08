@@ -54,7 +54,10 @@ treated, 145 clean controls, 430 firms). Intervals are 95%.
    pre-period spread are sensitivity checks only: under the causal graph in
    [`results/controls/`](results/controls/README.md), the pre-period spread is not a valid control, because conditioning
    on it links a firm's unobserved credit quality to temporary shocks in its pre-period spread. The same folder gives the
-   role of every control and the estimates under other control sets.
+   role of every control and the estimates under other control sets. The graph also calls for dropping units exposed
+   to another adoption inside their window. The part of that rule the current data allow lowers the mean of the year two
+   to four estimates from 0.309 to 0.287 (SE 0.089 and 0.087); the headline keeps the larger sample until
+   the firm-by-state exposure file allows the full rule.
 
 5. **Exploratory: R&D-intensive firms.** The estimate is 0.385 (SE 0.085, 115 units) for firms whose R&D intensity
    is above the median among firms with positive R&D, and 0.078 (SE 0.166, 411 units) for the rest, including

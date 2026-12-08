@@ -1,0 +1,15 @@
+row,label,n_units,pooled_effect,pooled_se,pooled_diff,pooled_diff_se,pooled_diff_lo95,pooled_diff_hi95,pooled_reading,average_effect,average_se,average_diff,average_diff_se,average_diff_lo95,average_diff_hi95,average_reading,auc_treatment,r2_outcome,effective_controls
+current,Current controls,526,0.309292,0.089164,,,,,,0.123850,0.086248,,,,,,0.818000,0.084000,53
+drop_accounting,Without accounting ratios,526,0.291556,0.082485,-0.017736,0.018895,-0.054770,0.019297,no detectable difference,0.121501,0.088644,-0.002349,0.026423,-0.054137,0.049440,no detectable difference,0.833000,0.026000,46
+drop_market,Without market-based ratios,526,0.300543,0.088523,-0.008749,0.015197,-0.038535,0.021036,no detectable difference,0.128849,0.082675,0.005000,0.018188,-0.030648,0.040647,no detectable difference,0.823000,0.093000,58
+drop_maturity,Without bond maturity,526,0.338857,0.093025,0.029565,0.018287,-0.006277,0.065408,no detectable difference,0.136543,0.086832,0.012694,0.016509,-0.019664,0.045051,no detectable difference,0.820000,0.089000,55
+drop_liquidity,Without bond liquidity,526,0.304936,0.097246,-0.004356,0.024130,-0.051649,0.042937,no detectable difference,0.105080,0.090909,-0.018770,0.022868,-0.063591,0.026051,no detectable difference,0.815000,0.067000,49
+drop_state_economy,Without state economy,526,0.339986,0.099349,0.030694,0.026940,-0.022107,0.083496,no detectable difference,0.134070,0.085460,0.010221,0.021713,-0.032337,0.052778,no detectable difference,0.804000,-0.011000,58
+drop_state_tax,Without state tax rate,526,0.299359,0.088083,-0.009933,0.014721,-0.038784,0.018919,no detectable difference,0.125761,0.087073,0.001911,0.016380,-0.030193,0.034015,no detectable difference,0.818000,0.087000,57
+drop_optional,Without pre-1990 exposure and number of states,526,0.294393,0.063393,-0.014899,0.067455,-0.147109,0.117311,no detectable difference,0.162691,0.057635,0.038842,0.061282,-0.081270,0.158953,no detectable difference,0.764000,0.088000,39
+drop_industry,Without industry,526,0.308130,0.092289,-0.001162,0.012828,-0.026304,0.023980,no detectable difference,0.125948,0.086019,0.002099,0.014571,-0.026460,0.030657,no detectable difference,0.818000,0.082000,53
+none,No controls (cohort only),526,0.214096,0.081348,-0.095196,0.084323,-0.260466,0.070075,no detectable difference,0.118338,0.065501,-0.005511,0.079423,-0.161177,0.150155,no detectable difference,0.716000,0.055000,76
+plus_pre_spread,With pre-period spread (sensitivity only),526,0.321516,0.090217,0.012224,0.014851,-0.016882,0.041331,no detectable difference,0.104043,0.083795,-0.019807,0.019699,-0.058417,0.018803,no detectable difference,0.817000,0.169000,52
+later_rule,"Current controls, later-adoption rule",506,0.287482,0.087035,-0.021810,0.030675,-0.081932,0.038312,no detectable difference,0.110937,0.082840,-0.012912,0.038022,-0.087435,0.061610,no detectable difference,0.830000,0.026000,57
+plus_rating,With credit rating before the window,,,,,,,,not estimable with the data in hand,,,,,,,not estimable with the data in hand,,,
+plus_other_tax,With tax changes in other footprint states,,,,,,,,not estimable with the data in hand,,,,,,,not estimable with the data in hand,,,

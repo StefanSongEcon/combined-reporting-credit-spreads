@@ -1,0 +1,5 @@
+target,placebo_columns,draws,mean_diff,noise_sd,mean_paired_se,rejections_without_noise_term,rejections_with_noise_term
+pooled,2,10,-0.003664,0.004123,0.009031,0,0
+pooled,11,10,-0.003686,0.008507,0.013434,0,0
+average,2,10,-0.006378,0.007064,0.015392,0,0
+average,11,10,-0.003650,0.008277,0.016544,0,0

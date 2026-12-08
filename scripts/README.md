@@ -29,11 +29,11 @@ python scripts/report_stack_contamination.py
 python scripts/test_dose_response.py
 jupyter nbconvert --execute --to notebook --output-dir notebooks/executed notebooks/analysis.ipynb   # kernel cr-dml, about 90 min at 10 repetitions; executed copy is git-ignored
 python scripts/clean_sample_checks.py
-python scripts/emit_readme.py
 python scripts/control_graph.py
 python scripts/test_controls.py
 python scripts/control_sets.py             # about 2 hours in one process; disjoint rows can run in parallel
-python scripts/control_report.py
+python scripts/control_report.py           # needs results/dml/readme_numbers.csv (committed)
+python scripts/emit_readme.py
 ```
 
 ## Environment

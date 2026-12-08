@@ -51,6 +51,10 @@ att_no2006_se,0.091419,robustness.csv,
 treated_share_2006_pct,66.0,robustness.csv,526
 fe,0.137043,clean_sample_checks.csv,526
 fe_se,0.064699,clean_sample_checks.csv,526
+att_2to4,0.309292,results/controls/control_sets.csv,526
+att_2to4_se,0.089164,results/controls/control_sets.csv,526
+att_2to4_later_rule,0.287482,results/controls/control_sets.csv,506
+att_2to4_later_rule_se,0.087035,results/controls/control_sets.csv,506
 crfe,0.152302,clean_sample_checks.csv,526
 crfe_se,0.063364,clean_sample_checks.csv,526
 crdml,0.124051,clean_sample_checks.csv,526

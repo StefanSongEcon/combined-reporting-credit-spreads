@@ -166,7 +166,7 @@ def figure(t: pd.DataFrame) -> None:
     ax.axvline(0, color="0.4", lw=0.8)
     ax.errorbar(d.pooled_diff, range(len(d)), xerr=Z * d.pooled_diff_se, fmt="o", color="#1f4e79", ms=5, lw=1.4)
     ax.set_yticks(range(len(d)), d.label)
-    ax.set_xlabel("Change in the pooled effect, years 2 to 4, against the current controls (log points, 95% interval)")
+    ax.set_xlabel("Change in the pooled effect, years 2 to 4, against the current\ncontrols (log points, 95% interval; band: changes below 0.045)")
     ax.xaxis.label.set_size(8)
     ax.tick_params(labelsize=8)
     ax.spines[["top", "right", "left"]].set_visible(False)

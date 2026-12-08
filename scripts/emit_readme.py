@@ -2,7 +2,8 @@
 
 Question  What does the DML analysis on the clean-unit sample (firms not treated in an earlier cohort) show?
 Reads     data/derived/analysis/{learner_grid_headline,robustness,dynamic_att}.csv (notebooks/analysis.ipynb),
-          results/dml/clean_sample_checks.csv (scripts/clean_sample_checks.py), data/derived/dml_panel.parquet
+          results/dml/clean_sample_checks.csv (scripts/clean_sample_checks.py), data/derived/dml_panel.parquet,
+          results/controls/control_sets.csv (scripts/control_report.py)
 Writes    results/dml/readme_numbers.csv   every number in the block, with its source file and sample
           results/dml/att_dynamic.png      ATT(k) with pointwise 95% intervals
           results/dml/sample_reconciliation.{csv,md}  all delivered units vs the clean-unit sample (record; not in
@@ -122,6 +123,12 @@ def main() -> None:
         return r
 
     fe = hrow("stacked FE OLS (paper eq. 5)", "fe")
+    cs = pd.read_csv(REPO / "results" / "controls" / "control_sets.csv").set_index("row")
+    c0, c1 = cs.loc["current"], cs.loc["later_rule"]
+    assert abs(c0.pooled_effect - dy.loc[[2, 3, 4], "theta"].mean()) < 1e-5 and c1.pooled_effect < c0.pooled_effect   # "lowers"
+    for key, name, r, col in (("pool", "att_2to4", c0, "effect"), ("poolse", "att_2to4_se", c0, "se"),
+                              ("poolr", "att_2to4_later_rule", c1, "effect"), ("poolrse", "att_2to4_later_rule_se", c1, "se")):
+        v[key] = num(name, r[f"pooled_{col}"], "results/controls/control_sets.csv", r.n_units)
     cr = hrow("crisis: stacked FE OLS, cohort x year x pre-spread x n_states cells", "crfe")
     cd = hrow("crisis: DR-DiD with pre-period spread in X", "crdml")
     r0 = hrow("R&D split: low R&D intensity", "rd0")
@@ -240,7 +247,10 @@ treated, {nc} clean controls, {nf} firms). Intervals are 95%.
    pre-period spread are sensitivity checks only: under the causal graph in
    [`results/controls/`](results/controls/README.md), the pre-period spread is not a valid control, because conditioning
    on it links a firm's unobserved credit quality to temporary shocks in its pre-period spread. The same folder gives the
-   role of every control and the estimates under other control sets.
+   role of every control and the estimates under other control sets. The graph also calls for dropping units exposed
+   to another adoption inside their window. The part of that rule the current data allow lowers the mean of the year two
+   to four estimates from {pool} to {poolr} (SE {poolse} and {poolrse}); the headline keeps the larger sample until
+   the firm-by-state exposure file allows the full rule.
 
 5. **Exploratory: R&D-intensive firms.** The estimate is {rd1} (SE {rd1se}, {rd1n} units) for firms whose R&D intensity
    is above the median among firms with positive R&D, and {rd0} (SE {rd0se}, {rd0n} units) for the rest, including
