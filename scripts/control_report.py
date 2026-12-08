@@ -42,7 +42,7 @@ MISSING = {"plus_rating": "With credit rating before the window",
            "plus_other_tax": "With tax changes in other footprint states"}
 COLUMNS = ["row", "label", "n_units",
            *(f"{t}_{c}" for t in TARGET_FITS for c in ("effect", "se", "diff", "diff_se", "diff_lo95", "diff_hi95", "reading")),
-           "auc_treatment", "r2_outcome", "effective_controls", "share_at_bounds"]
+           "auc_treatment", "r2_outcome", "effective_controls"]
 
 
 def load(row: str, target: str) -> list[dict]:
@@ -112,18 +112,23 @@ def placebo(target: str) -> tuple[float, list[dict]]:
 
 
 def gates() -> None:
-    """The current set must reproduce the published estimates."""
+    """The current set must reproduce the published estimates. Other BLAS or scikit-learn builds can move forests by
+    more than the tolerance; environment.lock.yml gives the versions used."""
+    hint = "does not reproduce results/dml/readme_numbers.csv (or other library versions: see environment.lock.yml)"
     ref = pd.read_csv(cs.REPO / "results" / "dml" / "readme_numbers.csv").set_index("name").value
     pairs = [(f, f"att_{f}") for f in POOLED]
     for t, name in pairs:
         r = load("current", t)[0]
-        assert np.allclose([r["theta"], r["se"]], [ref[name], ref[f"{name}_se"]], rtol=0, atol=1e-5), name
+        assert np.allclose([r["theta"], r["se"]], [ref[name], ref[f"{name}_se"]], rtol=0, atol=1e-5), f"{name} {hint}"
+    r = load("current", "avg")[0]
+    assert np.allclose([r["se"], r["ess_controls"], r["r2_l0"], 100 * r["share_at_bounds"]],
+                       ref[["se_rf", "ess_rf", "r2_l0_rf", "clipped_rf_pct"]], rtol=0, atol=1e-5), f"se_rf {hint}"
     for row, name in (("current", "att_auto"), ("plus_pre_spread", "crdml")):
         r = load(row, "avg_auto")[0]
-        assert np.allclose([r["theta"], r["se"]], [ref[name], ref[f"{name}_se"]], rtol=0, atol=1e-5), name
+        assert np.allclose([r["theta"], r["se"]], [ref[name], ref[f"{name}_se"]], rtol=0, atol=1e-5), f"{name} {hint}"
     for t in [*POOLED, "avg"]:
         base = load("current", t)[0]
-        for row in cs.ROWS[:-1]:
+        for row in cs.ROWS[:-1] + cs.PLACEBOS:
             assert np.array_equal(load(row, t)[0]["unit"], base["unit"]), f"{row} {t}: units differ"
 
 
@@ -145,7 +150,7 @@ def table() -> tuple[pd.DataFrame, pd.DataFrame]:
     for r in cs.ROWS:
         f = load(r, "avg")[0]
         rows[r].update(n_units=len(f["unit"]), auc_treatment=round(f["auc_m"], 3), r2_outcome=round(f["r2_l0"], 3),
-                       effective_controls=round(f["ess_controls"]), share_at_bounds=round(f["share_at_bounds"], 2))
+                       effective_controls=round(f["ess_controls"]))
     for r, lab in MISSING.items():
         rows[r] = {"row": r, "label": lab, "pooled_reading": "not estimable with the data in hand",
                    "average_reading": "not estimable with the data in hand"}
@@ -179,6 +184,12 @@ def readme(t: pd.DataFrame, p: pd.DataFrame) -> str:
         chg = "" if pd.isna(s.pooled_diff) else f"{s.pooled_diff:+.3f} [{num(s.pooled_diff_lo95)}, {num(s.pooled_diff_hi95)}]"
         lines.append(f"| {s.label} | {eff} | {chg} | {'' if pd.isna(s.pooled_reading) else s.pooled_reading} |")
     q = p[p.target == "pooled"]
+    k = int(q.rejections_with_noise_term.sum())
+    verdict = "so the readings stand" if k <= MAX_PLACEBO_REJECT else "so no row is read"
+    optional = "" if x.pooled_reading["drop_optional"] != "differs" else """
+- **The optional controls.** Dropping pre-1990 exposure and the number of states moves the estimate. This speaks against
+  the graph's verdict that they are optional: a direct effect of either on spread changes would make it required. Both
+  are in the current set and stay there."""
     return f"""# Controls for the spread effect
 
 Written by `scripts/control_graph.py` (`edges.csv`, `roles.csv`, `graph_check.md`) and `scripts/control_report.py` (the
@@ -189,7 +200,7 @@ industry and cohort dummies. It adds two controls that are not in the data yet, 
 tax changes in the firm's other footprint states, and it rules out the pre-period spread. No row below satisfies the
 graph, because every row lacks the two missing controls.
 
-Effects are in log points, on the clean-unit sample ({x.n_units['current']} units). The effect for years 2 to 4 is the equal-weight mean of
+Effects are in log points, on the clean-unit sample ({x.n_units['current']} units; {x.n_units['later_rule']} under the later-adoption rule). The effect for years 2 to 4 is the equal-weight mean of
 the three yearly estimates, each over the units observed that year. Random forests fit both nuisance models in every row.
 
 {chr(10).join(lines)}
@@ -198,21 +209,21 @@ How to read the table:
 
 - **Differs** means that the 95% interval of the change excludes zero and the change is at least {MARGIN} log points, half the
   standard error of the pooled effect. The rule was fixed before the drop-one rows were run. It is not adjusted for
-  the 11 comparisons.
+  the 11 comparisons. **Detectable but small** means that the interval excludes zero and the change is below {MARGIN}.
 - **No detectable difference** does not mean that a control is unnecessary; the interval shows what cannot be ruled out.
   Accounting, market-based, maturity and liquidity controls measure the same credit quality, so each can look idle while
   they matter together. Only the row without controls drops them jointly.
 - **The pre-period spread** is a sensitivity check. A small change does not make it a valid control.
-- **The later-adoption rule** drops units whose firm is treated in another cohort within four years. It changes the
+- **The later-adoption rule** drops units whose firm is treated in a later cohort, at most four years after. It changes the
   treated firms as well as the controls, so a change is not evidence of contamination, and no change is not evidence
   against it. The headline keeps the larger sample until the firm-by-state exposure file allows the full rule; with the
   part available now the pooled effect is {num(x.pooled_effect['later_rule'])} instead of {num(x.pooled_effect['current'])}.
 - **Placebo check.** Adding permuted, uninformative copies of controls moves the pooled effect by about {num(q.noise_sd.max())} log points
-  (standard deviation, larger of two sizes). The intervals include this noise. `placebo.csv` gives the rejection rates.
+  (root mean square, larger of two sizes). The intervals include this noise. With it, {k} of {int(q.draws.sum())} placebo changes are
+  called different from zero (limit {MAX_PLACEBO_REJECT}), {verdict}; without it, {int(q.rejections_without_noise_term.sum())} of {int(q.draws.sum())}.{optional}
 
 `control_sets.csv` adds the average effect over years 0 to 4 and, for that sample, how well the controls predict treatment
-(AUC) and the outcome among controls (out-of-fold R²), the effective number of controls, and the share of propensities at
-the bounds.
+(AUC) and the outcome among controls (out-of-fold R²), and the effective number of controls.
 """
 
 
