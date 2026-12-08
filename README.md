@@ -50,7 +50,11 @@ treated, 145 clean controls, 430 firms). Intervals are 95%.
    spread trends differ by pre-period spread level and number of states gives a fixed-effects estimate of 0.152
    (SE 0.063, t = 2.40), against 0.137 without them; its interval excludes zero. With the pre-period spread
    added to the DML covariates, the estimate is 0.124 (SE 0.086); its interval includes zero. All three
-   checks concern the average effect, not the year-by-year estimates in takeaway 1.
+   checks concern the average effect, not the year-by-year estimates in takeaway 1. The two runs that use the
+   pre-period spread are sensitivity checks only: under the causal graph in
+   [`results/controls/`](results/controls/README.md), the pre-period spread is not a valid control, because conditioning
+   on it links a firm's unobserved credit quality to temporary shocks in its pre-period spread. The same folder gives the
+   role of every control and the estimates under other control sets.
 
 5. **Exploratory: R&D-intensive firms.** The estimate is 0.385 (SE 0.085, 115 units) for firms whose R&D intensity
    is above the median among firms with positive R&D, and 0.078 (SE 0.166, 411 units) for the rest, including
@@ -125,6 +129,7 @@ environment.yml                  conda environment cr-dml for the DML extension 
 scripts/                         DML extension: dataset builder, analysis helpers, checks (see scripts/README.md)
 notebooks/analysis.ipynb         learner grid, robustness, ATT(k) and dose response on the clean-unit sample
 results/dml/                     aggregates and figure behind the findings above
+results/controls/                role of each control, the causal graph, and estimates under other control sets
 ```
 
 ## Reproduce

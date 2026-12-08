@@ -236,7 +236,11 @@ treated, {nc} clean controls, {nf} firms). Intervals are 95%.
    spread trends differ by pre-period spread level and number of states gives a fixed-effects estimate of {crfe}
    (SE {crfese}, t = {crfet}), against {fe} without them; its interval {cr_sig} zero. With the pre-period spread
    added to the DML covariates, the estimate is {crdml} (SE {crdmlse}); its interval {cd_sig} zero. All three
-   checks concern the average effect, not the year-by-year estimates in takeaway 1.
+   checks concern the average effect, not the year-by-year estimates in takeaway 1. The two runs that use the
+   pre-period spread are sensitivity checks only: under the causal graph in
+   [`results/controls/`](results/controls/README.md), the pre-period spread is not a valid control, because conditioning
+   on it links a firm's unobserved credit quality to temporary shocks in its pre-period spread. The same folder gives the
+   role of every control and the estimates under other control sets.
 
 5. **Exploratory: R&D-intensive firms.** The estimate is {rd1} (SE {rd1se}, {rd1n} units) for firms whose R&D intensity
    is above the median among firms with positive R&D, and {rd0} (SE {rd0se}, {rd0n} units) for the rest, including

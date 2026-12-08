@@ -1,0 +1,81 @@
+from,to,reason,status
+Fiscal,Adopt,states adopt under fiscal and political pressure,maintained
+Adopt,D,D is footprint in the cohort's adopting states,maintained
+Foot,D,D is footprint in the cohort's adopting states,maintained
+Ind,Foot,industry shapes where firms operate,maintained
+alpha,Foot,unobserved credit type can correlate with location (energy firms in Texas),maintained
+Ind,XF,industry shapes accounting ratios,maintained
+alpha,XF,"credit type shows in leverage, profitability and size",maintained
+alpha,XM,credit type shows in market leverage and market-to-book,maintained
+alpha,Mat,credit type shapes debt maturity,maintained
+alpha,Liq,credit type shapes the number of bonds and their trading,maintained
+alpha,Rating,ratings measure credit type,maintained
+Foot,Econ,state controls are footprint-weighted,maintained
+Fiscal,Econ,fiscal conditions and the state economy move together,maintained
+Foot,CIT,state controls are footprint-weighted,maintained
+Fiscal,CIT,rates are set under fiscal conditions,maintained
+Foot,CR90,state controls are footprint-weighted,maintained
+Foot,Nst,the number of states counts footprint states,maintained
+Foot,Later,footprint in states adopting inside the window,maintained
+Foot,OthTax,footprint in other states that change taxes after enactment,maintained
+Foot,HPrice,footprint in states with large house-price falls,maintained
+GeoShock,HPrice,house prices measure part of the regional shock,maintained
+Econ,GeoShock,the pre-period state economy predicts later regional shocks,maintained
+alpha,Ypre,credit type sets the spread level,maintained
+Ind,Ypre,spread levels differ by industry,maintained
+eps_pre,Ypre,the transitory pricing shock falls inside the pre-period window,maintained
+D,dY,the effect of the package,maintained
+eps_pre,dY,the pre-period mean enters the change with a minus sign (mean reversion),maintained
+Ind,dY,spread trends differ by industry,maintained
+XF,dY,"fundamentals predict spread changes, as in 2008-10",maintained
+XM,dY,market leverage predicts spread changes,maintained
+Mat,dY,maturity shapes spread changes through the term structure,maintained
+Liq,dY,liquidity premia move with market conditions,maintained
+Rating,dY,spread changes in stress years differ by rating,maintained
+CIT,dY,the pre-period tax level shapes the later cash-flow path,maintained
+OthTax,dY,tax changes in other footprint states move cash flows,maintained
+Later,dY,later adoptions are treatments too,maintained
+GeoShock,dY,regional demand and credit shocks move spreads,maintained
+Uf,dY,firm-level shocks after enactment move spreads,maintained
+Avail,dY,the change averages over the years with spreads,maintained
+Ind,Avail,the cohort's calendar years determine TRACE coverage,maintained
+Liq,Avail,thinly traded firms have gaps,maintained
+Mat,Avail,bonds mature inside the window,maintained
+Uf,Avail,firms stop trading after shocks,maintained
+D,Mix,the package can change new issuance and maturity,maintained
+Mix,dY,the firm-year spread averages over the bonds that trade,maintained
+Mat,Mix,maturing bonds leave the mix,maintained
+Uf,Mix,shocks change issuance,maintained
+Mat,Sel,bonds maturing before the post-period leave no post-period spread,maintained
+Liq,Sel,thinly traded firms drop out,maintained
+XF,Sel,distress and size predict whether bonds keep trading,maintained
+Uf,Sel,"default, repayment or merger after enactment ends trading",maintained
+alpha,dY,spread trends depend on unobserved credit type beyond the controls,threat A1
+D,XM,equity prices anticipate the package in the last pre-period year,threat A2
+D,Ypre,spreads anticipate the package,threat A2
+D,Econ,state controls use footprint carried from 10-Ks filed at or after enactment,threat A2
+D,CIT,state controls use footprint carried from 10-Ks filed at or after enactment,threat A2
+D,CR90,state controls use footprint carried from 10-Ks filed at or after enactment,threat A2
+D,Nst,state counts use footprint carried from 10-Ks filed at or after enactment,threat A2
+D,XF,accounting ratios in the last pre-period year respond to the package,threat A2
+D,Mat,issuers reshape maturity ahead of the package,threat A2
+D,Liq,trading in the last pre-period year responds to the package,threat A2
+D,Rating,pre-period ratings anticipate the package,threat A2
+D,Sel,the package changes whether bonds still trade after enactment,threat A3
+alpha,Sel,dropping out depends on credit type beyond the controls,threat A3
+D,Avail,the package changes which years have spreads,threat A3
+Foot,GeoShock,footprint loads on regional shocks not predicted by the pre-period economy,threat A4
+Fiscal,GeoShock,adopting states face worse later shocks,threat A4
+eps_pre,XM,equity prices share the transitory shock,threat A5
+eps_pre,Liq,trading volume shares the transitory shock,threat A5
+eps_pre,Rating,ratings respond to the transitory shock,threat A5
+Adopt,HPrice,the package is capitalised into house prices (Texas cut school property taxes in 2006),threat A6
+Nst,dY,the number of states matters only through size and industry,assumed absent
+CR90,dY,"earlier combined-reporting exposure shifts levels, not changes",assumed absent
+eps_pre,XF,accounting ratios do not share the transitory pricing shock,assumed absent
+eps_pre,Mat,maturity does not respond to transitory pricing shocks,assumed absent
+Adopt,OthTax,other states' tax changes are not responses to the cohort's adoption,assumed absent
+HPrice,dY,house prices matter only as a measure of the regional shock,assumed absent
+alpha,Avail,gaps in trading do not depend on credit type beyond the controls,assumed absent
+GeoShock,OthTax,other states' tax changes in the window do not respond to the regional shocks,assumed absent
+GeoShock,Later,adoptions inside the window do not respond to the regional shocks,assumed absent
