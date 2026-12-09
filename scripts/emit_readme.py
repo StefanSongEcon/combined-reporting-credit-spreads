@@ -2,7 +2,8 @@
 
 Question  What does the DML analysis on the clean-unit sample (firms not treated in an earlier cohort) show?
 Reads     data/derived/analysis/{learner_grid_headline,robustness,dynamic_att}.csv (notebooks/analysis.ipynb),
-          results/dml/clean_sample_checks.csv (scripts/clean_sample_checks.py), data/derived/dml_panel.parquet
+          results/dml/clean_sample_checks.csv (scripts/clean_sample_checks.py), data/derived/dml_panel.parquet,
+          results/controls/control_sets.csv (scripts/control_report.py)
 Writes    results/dml/readme_numbers.csv   every number in the block, with its source file and sample
           results/dml/att_dynamic.png      ATT(k) with pointwise 95% intervals
           results/dml/sample_reconciliation.{csv,md}  all delivered units vs the clean-unit sample (record; not in
@@ -122,6 +123,13 @@ def main() -> None:
         return r
 
     fe = hrow("stacked FE OLS (paper eq. 5)", "fe")
+    cs = pd.read_csv(REPO / "results" / "controls" / "control_sets.csv").set_index("row")
+    c0, c1 = cs.loc["current"], cs.loc["later_none"]
+    assert abs(c0.pooled_effect - dy.loc[[2, 3, 4], "theta"].mean()) < 1e-5
+    v["ndrop"] = num("treated_units_dropped_later_none", c0.n_units - c1.n_units, "results/controls/control_sets.csv", c0.n_units, 0)
+    for key, name, r, col in (("pool", "att_2to4", c0, "effect"), ("poolse", "att_2to4_se", c0, "se"),
+                              ("poolr", "att_2to4_later_none", c1, "effect"), ("poolrse", "att_2to4_later_none_se", c1, "se")):
+        v[key] = num(name, r[f"pooled_{col}"], "results/controls/control_sets.csv", r.n_units)
     cr = hrow("crisis: stacked FE OLS, cohort x year x pre-spread x n_states cells", "crfe")
     cd = hrow("crisis: DR-DiD with pre-period spread in X", "crdml")
     r0 = hrow("R&D split: low R&D intensity", "rd0")
@@ -236,7 +244,16 @@ treated, {nc} clean controls, {nf} firms). Intervals are 95%.
    spread trends differ by pre-period spread level and number of states gives a fixed-effects estimate of {crfe}
    (SE {crfese}, t = {crfet}), against {fe} without them; its interval {cr_sig} zero. With the pre-period spread
    added to the DML covariates, the estimate is {crdml} (SE {crdmlse}); its interval {cd_sig} zero. All three
-   checks concern the average effect, not the year-by-year estimates in takeaway 1.
+   checks concern the average effect, not the year-by-year estimates in takeaway 1. The two runs that use the
+   pre-period spread are sensitivity checks only: under the causal graph in
+   [`results/controls/`](results/controls/README.md), the pre-period spread is not a valid control, because conditioning
+   on it links a firm's unobserved credit quality to temporary shocks in its pre-period spread. The same folder gives the
+   role of every control and the estimates under other control sets. The graph also calls for dropping
+   treated firms that operate in states adopting later inside their window, as the sample already does for control
+   firms. This removes {ndrop} of the {nt} treated units, and the mean of the year two to four estimates is then {poolr}
+   (SE {poolrse}), against {pool} (SE {poolse}) with all of them. The firms that remain differ from those dropped, so the
+   gap is not a measure of what later adoptions add. The main sample is still to be decided; the headline keeps all
+   treated units.
 
 5. **Exploratory: R&D-intensive firms.** The estimate is {rd1} (SE {rd1se}, {rd1n} units) for firms whose R&D intensity
    is above the median among firms with positive R&D, and {rd0} (SE {rd0se}, {rd0n} units) for the rest, including
