@@ -1,0 +1,113 @@
+outcome coverage on stack firm-years (share non-missing) by D:
+D               0     1
+state_etr    0.67  0.68
+state_tax_l  0.88  0.88
+book_lev     1.00  1.00
+mkt_lev      1.00  1.00
+cash_at      1.00  1.00
+ocf_l        1.00  1.00
+log_roa_vol  1.00  1.00
+capx_l       1.00  1.00
+rd_l         1.00  1.00
+pifo_l       0.81  0.64
+later__state_etr__avg: theta -0.0273 se 0.0178 n 187 (treated 87) in 21s
+later__state_etr__k2: theta +0.0043 se 0.0197 n 108 (treated 48) in 20s
+later__state_etr__k3: theta -0.0009 se 0.0170 n 105 (treated 39) in 20s
+later__state_etr__k4: theta +0.0259 se 0.0197 n 105 (treated 46) in 20s
+later__state_tax_l__avg: theta -0.0007 se 0.0005 n 226 (treated 102) in 21s
+later__state_tax_l__k2: theta -0.0005 se 0.0007 n 178 (treated 74) in 21s
+later__state_tax_l__k3: theta -0.0007 se 0.0008 n 165 (treated 69) in 20s
+later__state_tax_l__k4: theta -0.0010 se 0.0008 n 156 (treated 67) in 20s
+later__book_lev__avg: theta +0.0165 se 0.0205 n 263 (treated 118) in 21s
+later__book_lev__k2: theta +0.0313 se 0.0206 n 219 (treated 96) in 20s
+later__book_lev__k3: theta +0.0378 se 0.0222 n 204 (treated 91) in 21s
+later__book_lev__k4: theta +0.0197 se 0.0253 n 193 (treated 87) in 21s
+later__mkt_lev__avg: theta +0.0052 se 0.0259 n 263 (treated 118) in 21s
+later__mkt_lev__k2: theta +0.0342 se 0.0284 n 219 (treated 96) in 21s
+later__mkt_lev__k3: theta +0.0237 se 0.0306 n 204 (treated 91) in 21s
+later__mkt_lev__k4: theta -0.0062 se 0.0334 n 193 (treated 87) in 21s
+later__cash_at__avg: theta -0.0008 se 0.0119 n 263 (treated 118) in 21s
+later__cash_at__k2: theta -0.0015 se 0.0141 n 219 (treated 96) in 21s
+later__cash_at__k3: theta -0.0035 se 0.0147 n 204 (treated 91) in 21s
+later__cash_at__k4: theta +0.0031 se 0.0148 n 193 (treated 87) in 21s
+later__ocf_l__avg: theta -0.0100 se 0.0093 n 263 (treated 118) in 21s
+later__ocf_l__k2: theta -0.0015 se 0.0154 n 217 (treated 95) in 21s
+later__ocf_l__k3: theta -0.0144 se 0.0147 n 202 (treated 90) in 21s
+later__ocf_l__k4: theta -0.0243 se 0.0144 n 192 (treated 86) in 20s
+later__log_roa_vol__avg: theta +0.1436 se 0.1016 n 262 (treated 117) in 21s
+later__log_roa_vol__k2: theta +0.1185 se 0.1173 n 218 (treated 95) in 21s
+later__log_roa_vol__k3: theta +0.0893 se 0.1274 n 203 (treated 90) in 21s
+later__log_roa_vol__k4: theta +0.0639 se 0.1433 n 192 (treated 86) in 20s
+later__capx_l__avg: theta +0.0008 se 0.0061 n 263 (treated 118) in 21s
+later__capx_l__k2: theta +0.0081 se 0.0082 n 216 (treated 94) in 20s
+later__capx_l__k3: theta -0.0118 se 0.0102 n 202 (treated 90) in 21s
+later__capx_l__k4: theta -0.0036 se 0.0093 n 192 (treated 86) in 21s
+later__rd_l__avg: theta +0.0001 se 0.0010 n 263 (treated 118) in 21s
+later__rd_l__k2: theta -0.0017 se 0.0019 n 218 (treated 95) in 22s
+later__rd_l__k3: theta -0.0010 se 0.0019 n 203 (treated 90) in 21s
+later__rd_l__k4: theta -0.0011 se 0.0020 n 192 (treated 86) in 21s
+later__pifo_l__avg: theta +0.0076 se 0.0048 n 184 (treated 72) in 21s
+later__pifo_l__k2: theta +0.0040 se 0.0058 n 150 (treated 55) in 20s
+later__pifo_l__k3: theta +0.0057 se 0.0079 n 143 (treated 53) in 20s
+later__pifo_l__k4: theta +0.0042 se 0.0070 n 139 (treated 53) in 20s
+clean__state_etr__avg: theta -0.0207 se 0.0142 n 385 (treated 285) in 21s
+clean__state_etr__k2: theta +0.0172 se 0.0155 n 231 (treated 171) in 20s
+clean__state_etr__k3: theta +0.0064 se 0.0209 n 214 (treated 148) in 20s
+clean__state_etr__k4: theta +0.0442 se 0.0237 n 222 (treated 163) in 20s
+clean__state_tax_l__avg: theta -0.0005 se 0.0004 n 462 (treated 338) in 22s
+clean__state_tax_l__k2: theta -0.0007 se 0.0005 n 366 (treated 262) in 22s
+clean__state_tax_l__k3: theta -0.0006 se 0.0006 n 343 (treated 247) in 21s
+clean__state_tax_l__k4: theta -0.0007 se 0.0007 n 320 (treated 231) in 21s
+clean__book_lev__avg: theta +0.0143 se 0.0221 n 526 (treated 381) in 22s
+clean__book_lev__k2: theta +0.0357 se 0.0307 n 437 (treated 314) in 21s
+clean__book_lev__k3: theta +0.0341 se 0.0229 n 409 (treated 296) in 21s
+clean__book_lev__k4: theta +0.0253 se 0.0274 n 381 (treated 275) in 22s
+clean__mkt_lev__avg: theta +0.0031 se 0.0336 n 526 (treated 381) in 22s
+clean__mkt_lev__k2: theta +0.0547 se 0.0364 n 437 (treated 314) in 21s
+clean__mkt_lev__k3: theta +0.0260 se 0.0332 n 409 (treated 296) in 21s
+clean__mkt_lev__k4: theta +0.0150 se 0.0325 n 381 (treated 275) in 21s
+clean__cash_at__avg: theta +0.0005 se 0.0096 n 526 (treated 381) in 22s
+clean__cash_at__k2: theta +0.0079 se 0.0081 n 437 (treated 314) in 21s
+clean__cash_at__k3: theta +0.0088 se 0.0100 n 409 (treated 296) in 21s
+clean__cash_at__k4: theta +0.0121 se 0.0101 n 381 (treated 275) in 21s
+clean__ocf_l__avg: theta -0.0108 se 0.0091 n 526 (treated 381) in 22s
+clean__ocf_l__k2: theta -0.0100 se 0.0101 n 435 (treated 313) in 21s
+clean__ocf_l__k3: theta -0.0134 se 0.0119 n 407 (treated 295) in 22s
+clean__ocf_l__k4: theta -0.0203 se 0.0119 n 380 (treated 274) in 21s
+clean__log_roa_vol__avg: theta +0.1140 se 0.1135 n 525 (treated 380) in 22s
+clean__log_roa_vol__k2: theta +0.1183 se 0.0976 n 436 (treated 313) in 22s
+clean__log_roa_vol__k3: theta +0.0384 se 0.0994 n 408 (treated 295) in 21s
+clean__log_roa_vol__k4: theta -0.0029 se 0.0968 n 380 (treated 274) in 22s
+clean__capx_l__avg: theta -0.0044 se 0.0045 n 526 (treated 381) in 22s
+clean__capx_l__k2: theta -0.0012 se 0.0069 n 433 (treated 311) in 21s
+clean__capx_l__k3: theta -0.0134 se 0.0100 n 406 (treated 294) in 21s
+clean__capx_l__k4: theta -0.0016 se 0.0089 n 380 (treated 274) in 21s
+clean__rd_l__avg: theta +0.0010 se 0.0007 n 526 (treated 381) in 22s
+clean__rd_l__k2: theta -0.0007 se 0.0008 n 436 (treated 313) in 22s
+clean__rd_l__k3: theta +0.0003 se 0.0012 n 408 (treated 295) in 22s
+clean__rd_l__k4: theta -0.0003 se 0.0011 n 380 (treated 274) in 21s
+clean__pifo_l__avg: theta +0.0050 se 0.0037 n 336 (treated 224) in 21s
+clean__pifo_l__k2: theta -0.0010 se 0.0040 n 282 (treated 187) in 21s
+clean__pifo_l__k3: theta -0.0009 se 0.0056 n 271 (treated 181) in 21s
+clean__pifo_l__k4: theta +0.0035 se 0.0057 n 256 (treated 170) in 21s
+sample          channel     outcome                                 label  treated_pre_mean     avg  avg_se  n_avg   k2to4  k2to4_se   avg_t  k2to4_t
+ later     A: state tax   state_etr                             State ETR            0.0370 -0.0273  0.0178    187  0.0098    0.0100 -1.5316   0.9750
+ later     A: state tax state_tax_l             State tax / lagged assets            0.0026 -0.0007  0.0005    226 -0.0007    0.0007 -1.4555  -1.0811
+ later     C1: leverage    book_lev                         Book leverage            0.3537  0.0165  0.0205    263  0.0296    0.0210  0.8078   1.4081
+ later     C1: leverage     mkt_lev                       Market leverage            0.3131  0.0052  0.0259    263  0.0172    0.0284  0.2002   0.6075
+ later         C2: cash     cash_at                         Cash / assets            0.0885 -0.0008  0.0119    263 -0.0006    0.0132 -0.0669  -0.0461
+ later         C2: cash       ocf_l   Operating cash flow / lagged assets            0.1144 -0.0100  0.0093    263 -0.0134    0.0130 -1.0711  -1.0305
+ later         B1: risk log_roa_vol            Log forward ROA volatility           -4.1307  0.1436  0.1016    262  0.0906    0.1176  1.4136   0.7704
+ later    Real activity      capx_l                 Capex / lagged assets            0.0678  0.0008  0.0061    263 -0.0025    0.0079  0.1237  -0.3096
+ later    Real activity        rd_l                   R&D / lagged assets            0.0159  0.0001  0.0010    263 -0.0012    0.0019  0.0856  -0.6646
+ later Negative control      pifo_l Foreign pretax income / lagged assets            0.0338  0.0076  0.0048    184  0.0046    0.0058  1.5729   0.7990
+ clean     A: state tax   state_etr                             State ETR            0.0365 -0.0207  0.0142    385  0.0226    0.0167 -1.4586   1.3560
+ clean     A: state tax state_tax_l             State tax / lagged assets            0.0024 -0.0005  0.0004    462 -0.0007    0.0005 -1.2715  -1.2193
+ clean     C1: leverage    book_lev                         Book leverage            0.3546  0.0143  0.0221    526  0.0317    0.0250  0.6450   1.2659
+ clean     C1: leverage     mkt_lev                       Market leverage            0.3110  0.0031  0.0336    526  0.0319    0.0329  0.0915   0.9688
+ clean         C2: cash     cash_at                         Cash / assets            0.0778  0.0005  0.0096    526  0.0096    0.0084  0.0526   1.1464
+ clean         C2: cash       ocf_l   Operating cash flow / lagged assets            0.1099 -0.0108  0.0091    526 -0.0146    0.0099 -1.1879  -1.4803
+ clean         B1: risk log_roa_vol            Log forward ROA volatility           -4.2483  0.1140  0.1135    525  0.0513    0.0893  1.0038   0.5745
+ clean    Real activity      capx_l                 Capex / lagged assets            0.0612 -0.0044  0.0045    526 -0.0054    0.0079 -0.9685  -0.6828
+ clean    Real activity        rd_l                   R&D / lagged assets            0.0127  0.0010  0.0007    526 -0.0002    0.0010  1.3391  -0.2308
+ clean Negative control      pifo_l Foreign pretax income / lagged assets            0.0360  0.0050  0.0037    336  0.0005    0.0044  1.3726   0.1231

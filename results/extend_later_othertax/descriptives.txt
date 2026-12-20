@@ -1,0 +1,5 @@
+clean sample: 526 units, 381 treated
+treated with full later footprint > 0: 263; controls: 0
+PR 2 observed rule drops: 229
+other_tax k2: nonzero 82%; mean -0.184 pp; sd 0.553; treated mean -0.143, control mean -0.291
+other_tax avg: nonzero 95%; mean -0.255 pp; sd 0.642; treated mean -0.209, control mean -0.374

@@ -1,0 +1,207 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem,graphicx}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Combined reporting and credit spreads: reply on the identification graph,
+later adoptions and other-state taxes}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{Summary}
+I checked the memo's claims against the code and the data, and built the two pieces that need the firm-by-state
+exposure file: the later-adoption rule measured from the full file, and tax changes in the firm's other footprint
+states. The memo's main point holds. \texttt{build\_stack\_frozen} screens control units on footprint in states that
+adopt later in the window, but not treated units; 263 of the 381 clean treated units have such footprint. One claim
+is not borne out: the state controls carry exposure from filings dated after enactment for 1 of 587 units. The effect
+survives both additions. Under the later-adoption rule the effect over years 2 to 4 falls from 0.309 to 0.219
+(SE 0.079), and the average effect over years 0 to 4 rises from 0.124 to 0.172 (SE 0.071, $t = 2.4$). Tax changes in
+other footprint states move neither estimate. On the excluded sample the leads are flat (joint $p = 0.93$, against
+0.25 on all treated units), and the effect keeps the same timing: near zero in years 0 and 1, then 0.25, 0.26 and
+0.15 in years 2 to 4. None of the channels in the memo's panel (c) moves significantly at 10\% on the excluded
+sample: state taxes do not rise, and leverage, cash flow and earnings volatility move in the direction a credit
+story predicts but are imprecise.
+
+\section{Checks of the memo's claims}
+\begin{itemize}
+  \item \textbf{Later adoptions: confirmed.} With frozen pre-period shares from the exposure file, 263 of 381 clean
+  treated units (69\%) have footprint in a state adopting in $(c, c+4]$; the observed-data rule in PR~2 finds 229 of
+  them. No control unit has any, by construction.
+  \item \textbf{State controls and post-enactment filings: negligible.} Exposure from a later filing enters only when
+  a missing 10-K year is filled from a filing up to two years away. In the pre-period this affects 0.1\% of
+  firm-years and 1 of 587 units, so rebuilding from frozen shares is for consistency and will not move the estimates.
+  \item \textbf{TRACE coverage: confirmed.} The 2006 cohort has spreads for 87 units in 2002 and 282 in 2005.
+\end{itemize}
+
+\section{What I added}
+Both additions use the PR~2 estimator unchanged (\texttt{control\_sets.fit}: random forests for both nuisance
+models, five firm-grouped folds, ten repetitions, seed 0) on the clean-unit sample. The current-controls row
+reproduces PR~2's 0.309 exactly.
+\begin{itemize}
+  \item \textbf{Later-adoption rule from the full exposure file.} Drop treated units with any frozen pre-period
+  footprint in states adopting in $(c, c+4]$, whether or not the unit is still observed when those states adopt.
+  \item \textbf{Tax changes in other footprint states.} $\sum_s \bar E_{fs}\,(\tau_{s,c+k} - \tau_{s,c-1})$ over the
+  firm's states outside its cohort's adopting states, where $\bar E_{fs}$ is the frozen pre-period share (as in
+  \texttt{build\_stack\_frozen}) and $\tau$ the top corporate rate from \texttt{state\_panel.csv}; for the average
+  effect, the post-window mean minus the pre-window mean. 82\% of units have a nonzero change by year 2 (SD 0.55
+  percentage points); controls' other states cut rates more than treated firms' did ($-0.29$ against $-0.14$).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Effect on log spreads, clean-unit sample. Change: paired difference from the current-controls row (SE).}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Years 2--4 & Change & Average, years 0--4 & Treated units \\
+\midrule
+Current controls                         & 0.309 (0.089) &                 & 0.124 (0.086) & 381 \\
+Observed later rule (PR 2)               & 0.219 (0.081) & $-0.090$ (0.064) & 0.069 (0.076) & 152 \\
+Later rule, full exposure file           & 0.219 (0.079) & $-0.091$ (0.067) & 0.172 (0.071) & 118 \\
+Current + other-state tax changes        & 0.314 (0.095) & $+0.004$ (0.010) & 0.114 (0.089) & 381 \\
+Full later rule + other-state tax changes & 0.225 (0.080) & $-0.084$ (0.066) & 0.168 (0.069) & 118 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Years 2--4: equal-weight mean of the year 2, 3 and 4 estimates, each against year $-1$. Treated
+units are those in the average-effect sample.}
+\end{table}
+
+\textbf{Reading.} The later-adoption rule lowers the years 2--4 effect by about 0.09, a change within its sampling
+error, and the effect stays significant ($t \approx 2.8$). The two later rules agree on years 2--4 but not on the
+average effect. The gap comes from 34 treated units, 21 of them in the 2006 Texas cohort, that the observed rule
+keeps only because they leave the data before the later state adopts: they have spreads in 1.8 post years on
+average, against 4.2 for units both rules keep, and a mean change in log spread of 0.05. The full-file rule does not
+depend on exit and gives an average effect of 0.172 ($t = 2.4$). Other-state tax changes vary across units but do
+not move the estimate.
+
+\section{Event study on the excluded sample}
+Same estimator, one fit per event year against year $-1$. The joint pre-trend test is a Wald test of the four leads,
+with their firm-clustered covariance built from the fits' influence functions.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_es_later_full.pdf}
+\caption{Effect of combined reporting on log credit spreads by year relative to enactment, clean-unit sample (DML
+doubly-robust DiD, random-forest nuisances, base year $-1$, 90\% confidence intervals). Grey: all treated units. Blue:
+treated units with no frozen pre-period footprint in states adopting later in the window.}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Event-study estimates (SE). Bold: significant at 10\%.}
+\small
+\begin{tabular}{lccc}
+\toprule
+Year & All treated & Excluded & Excluded, without Texas 2006 \\
+\midrule
+$-5$ & $-0.138$ (0.195) & $-0.175$ (0.216) & $-0.175$ (0.216) \\
+$-4$ & 0.030 (0.129) & $-0.058$ (0.127) & $-0.144$ (0.132) \\
+$-3$ & 0.120 (0.076) & $-0.006$ (0.091) & $-0.133$ (0.117) \\
+$-2$ & \textbf{0.073 (0.043)} & $-0.012$ (0.051) & $-0.006$ (0.090) \\
+0 & 0.007 (0.051) & 0.030 (0.044) & 0.055 (0.069) \\
+1 & 0.013 (0.110) & 0.061 (0.082) & 0.155 (0.118) \\
+2 & \textbf{0.327 (0.093)} & \textbf{0.246 (0.086)} & 0.177 (0.121) \\
+3 & \textbf{0.337 (0.104)} & \textbf{0.257 (0.092)} & 0.081 (0.131) \\
+4 & \textbf{0.264 (0.102)} & \textbf{0.153 (0.090)} & 0.026 (0.139) \\
+\midrule
+Joint pre-trend test, $\chi^2(4)$ & 5.43, $p = 0.25$ & 0.87, $p = 0.93$ & 2.30, $p = 0.68$ \\
+Treated units in year 2 & 314 & 96 & 35 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Year $-5$ is the same in the last two columns because the 2006 cohort has no spreads in 2001.}
+\end{table}
+
+\textbf{Reading.} Excluding units exposed to later adoptions removes the one lead that is significant on all treated
+units (year $-2$), and the joint test is far from rejecting. The effect has the same timing on both samples and is
+about a quarter smaller on the excluded one. Without the 2006 Texas cohort only 35 to 43 treated units remain: the
+estimates are positive but smaller and none is significant, so most of the evidence still comes from that cohort,
+whose years 2 to 4 are 2008 to 2010.
+
+\section{Mechanisms}
+Each channel in the memo's panel (c) is run as its own DiD outcome with the same estimator, covariates and samples,
+on the firm-years of the spread stack. Outcomes are from Compustat annual, with ratios winsorized at 1\% and 99\%.
+State tax is $\mathit{txs}$ over domestic pretax income ($\mathit{pi} - \mathit{pifo}$, clipped to $[0, 1]$) and over
+lagged assets; risk is Welsch's forward ROA volatility from quarterly data. Foreign income taxes
+($\mathit{txfo}$) are not in our data, so the negative control is foreign pretax income over lagged assets.
+
+\begin{table}[h]
+\centering
+\caption{Effect on channel outcomes (SE). Ratios in percentage points; ROA volatility in logs. None is significant at
+10\%.}
+\small
+\begin{tabular}{llccc}
+\toprule
+ & & \multicolumn{2}{c}{Excluded sample} & Clean sample \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}
+Channel & Outcome & Average, years 0--4 & Years 2--4 & Years 2--4 \\
+\midrule
+A: state tax   & State ETR                     & $-2.73$ (1.78) & 0.98 (1.00)    & 2.26 (1.67) \\
+               & State tax / lagged assets     & $-0.07$ (0.05) & $-0.07$ (0.07) & $-0.07$ (0.05) \\
+C1: leverage   & Book leverage                 & 1.65 (2.05)    & 2.96 (2.10)    & 3.17 (2.50) \\
+               & Market leverage               & 0.52 (2.59)    & 1.72 (2.84)    & 3.19 (3.29) \\
+C2: cash       & Cash / assets                 & $-0.08$ (1.19) & $-0.06$ (1.32) & 0.96 (0.84) \\
+               & Operating cash flow / lagged assets & $-1.00$ (0.93) & $-1.34$ (1.30) & $-1.46$ (0.99) \\
+B1: risk       & Log forward ROA volatility    & 0.144 (0.102)  & 0.091 (0.118)  & 0.051 (0.089) \\
+Real activity  & Capex / lagged assets         & 0.08 (0.61)    & $-0.25$ (0.79) & $-0.54$ (0.79) \\
+               & R\&D / lagged assets          & 0.01 (0.10)    & $-0.12$ (0.19) & $-0.02$ (0.10) \\
+Negative control & Foreign pretax income / lagged assets & 0.76 (0.48) & 0.46 (0.58) & 0.05 (0.44) \\
+\midrule
+\multicolumn{2}{l}{Treated units, average effect} & 118 & & 381 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Fewer units enter outcomes with missing data: state ETR has 87 treated units in the excluded sample and
+foreign pretax income 72. Treated firms report foreign income less often than controls (64\% against 81\% of
+firm-years).}
+\end{table}
+
+\textbf{Reading.} The channels do not explain the spread effect on this sample. Channel A gets no support: state taxes
+do not rise, and the state ETR changes sign between the average and years 2--4. Its average fall of 2.7 points from
+a 3.7\% base is too large to be the reform alone and probably reflects the package's own rate changes, such as the
+Texas margin tax. Leverage rises by about 3 points, operating cash flow falls by 1 to 1.5 points of assets, and forward
+ROA volatility rises by 0.14 log points, about Welsch's estimate; these are the directions a credit story predicts,
+but no $|t|$ exceeds 1.5. The capex fall found on the earlier 587-unit sample is gone. The negative control comes
+close to moving ($t = 1.6$ on 72 treated units), which argues against reading the borderline channel estimates as
+evidence. I would present the spread effect as reduced form and, if we want a channel, test one pre-specified index of
+credit fundamentals rather than ten outcomes separately.
+
+\section{On the decisions}
+\begin{enumerate}
+  \item \textbf{Edge list.} Agreed, including the edge from credit type to footprint. I read your Table~3 as our list of
+  threats to answer with checks, since many plausible single edges leave nothing identified.
+  \item \textbf{Later-adoption rule.} I propose keeping all treated units as the main sample, with the estimand
+  stated as the effect of every adoption that reaches the firm in its window, and reporting the full-file rule
+  alongside as a check that isolates single-cohort exposure. It answers the concern directly: on firms exposed to
+  one cohort only, the effect is still there (0.219 for years 2--4, 0.172 on average). The full-file version is the
+  one to report, because it does not depend on exit. Its event study (Section 3) has flat leads, so it can carry
+  weight as the cleanest single-cohort estimate. I will rebuild the state controls from frozen shares for
+  consistency.
+  \item \textbf{Credit rating and other-state taxes.} I will pull ratings from WRDS; we have none locally. The full
+  other-state tax measure is built and changes nothing. The version restricted to changes legislated before
+  enactment needs legislation dates that the state panel does not have; given the null, I would skip it unless you
+  think it is worth hand-coding.
+  \item \textbf{Pre-period spread and house prices.} Agreed, both out of the main specification. The pre-period
+  spread does not matter empirically ($+0.012$ in PR~2, $-0.004$ in our earlier runs), and PR~2 already reports the
+  estimate without the market and liquidity controls.
+  \item \textbf{Bond mix.} I would exclude a change in bond mix from the effect. We have a bond-year spread file, so I
+  can rebuild spreads on bonds outstanding before enactment.
+\end{enumerate}
+
+I can send you the exposure file or keep running the exposure-dependent pieces on my side, whichever you prefer.
+
+\end{document}
