@@ -17,6 +17,9 @@ root). Row-level output goes only to the git-ignored `data/derived/`; the files 
 | `control_graph.py` | Which controls does the causal graph require, allow or rule out, and which assumptions drive each verdict? Standard library only, no data. | `results/controls/edges.csv`, `roles.csv`, `graph_check.md` |
 | `control_sets.py` | Step 1 of the control comparison: the effect in years 2, 3 and 4 and on average, under eleven control sets, four sample rules for later adoptions and 20 placebo sets, with random forests in every row. | `data/derived/controls/*.npz` (row-level, git-ignored) |
 | `control_report.py` | Step 2: which changes of the control set move the estimate by more than estimation noise? Stops unless the current set reproduces the published estimates. | `results/controls/control_sets.csv`, `placebo.csv`, `control_sets.png`, `README.md` |
+| `extend_later_othertax.py` | Do the later-adoption rule measured from the full exposure file, and tax changes in other footprint states, move the effect? Reads `exposure_10k.csv` and `state_panel.csv`; same estimator as `control_sets.py`. | `results/extend_later_othertax/` (aggregates); `data/derived/extend/*.npz` (git-ignored) |
+| `es_later_full.py` | Event study and joint pre-trend test (Wald on the four leads) for all treated units, the later-adoption-excluded sample, and that sample without Texas 2006. | `results/es_later_full/` (aggregates) |
+| `mechanism_dids.py` | Do the channels of the identification graph (state tax, leverage, cash, risk, real activity, foreign-income negative control) respond, on the excluded and clean samples? Needs Compustat annual (`CR_ROOT`, `CR_ANNUAL`) and `roa_vol.csv`. | `results/mechanism_later_sample/` (aggregates); `data/derived/mechanism/*.npz` (git-ignored) |
 | `test_controls.py` | Does the comparison compute what it claims? Column lists, same units across sets, the later-adoption rules, omitted-variable bias and paired SE on synthetic data, published columns. | none |
 
 Run order, from the repo root:
@@ -34,6 +37,9 @@ python scripts/test_controls.py
 python scripts/control_sets.py             # about 2 hours in one process; disjoint rows can run in parallel
 python scripts/control_report.py           # needs results/dml/readme_numbers.csv (committed)
 python scripts/emit_readme.py
+python scripts/extend_later_othertax.py    # about 8 minutes; needs exposure_10k.csv in the repo root
+python scripts/es_later_full.py            # about 10 minutes
+python scripts/mechanism_dids.py           # about 28 minutes
 ```
 
 ## Environment

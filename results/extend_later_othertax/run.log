@@ -1,0 +1,31 @@
+clean sample: 526 units, 381 treated
+treated with full later footprint > 0: 263; controls: 0
+PR 2 observed rule drops: 229
+other_tax k2: nonzero 82%; mean -0.184 pp; sd 0.553; treated mean -0.143, control mean -0.291
+other_tax avg: nonzero 95%; mean -0.255 pp; sd 0.642; treated mean -0.209, control mean -0.374
+current__k2: theta 0.3267 se 0.0934 n 437 (treated 314) in 22s
+current__k3: theta 0.3372 se 0.1041 n 409 (treated 296) in 22s
+current__k4: theta 0.2639 se 0.1025 n 381 (treated 275) in 22s
+current__avg: theta 0.1238 se 0.0862 n 526 (treated 381) in 23s
+later_none__k2: theta 0.2582 se 0.0910 n 226 (treated 103) in 21s
+later_none__k3: theta 0.2466 se 0.0944 n 207 (treated 94) in 21s
+later_none__k4: theta 0.1529 se 0.0900 n 193 (treated 87) in 21s
+later_none__avg: theta 0.0694 se 0.0757 n 297 (treated 152) in 21s
+later_full__k2: theta 0.2462 se 0.0860 n 219 (treated 96) in 21s
+later_full__k3: theta 0.2573 se 0.0919 n 204 (treated 91) in 21s
+later_full__k4: theta 0.1529 se 0.0900 n 193 (treated 87) in 21s
+later_full__avg: theta 0.1718 se 0.0705 n 263 (treated 118) in 21s
+plus_other_tax__k2: theta 0.3366 se 0.1024 n 437 (treated 314) in 21s
+plus_other_tax__k3: theta 0.3433 se 0.1076 n 409 (treated 296) in 21s
+plus_other_tax__k4: theta 0.2605 se 0.1045 n 381 (treated 275) in 22s
+plus_other_tax__avg: theta 0.1136 se 0.0888 n 526 (treated 381) in 23s
+later_full_other_tax__k2: theta 0.2516 se 0.0859 n 219 (treated 96) in 21s
+later_full_other_tax__k3: theta 0.2711 se 0.0912 n 204 (treated 91) in 21s
+later_full_other_tax__k4: theta 0.1523 se 0.0925 n 193 (treated 87) in 20s
+later_full_other_tax__avg: theta 0.1681 se 0.0692 n 263 (treated 118) in 21s
+                 row  n_units_avg  pooled  pooled_se    avg  avg_se  pooled_diff  pooled_diff_se  avg_diff  avg_diff_se
+             current          526  0.3093     0.0892 0.1238  0.0862          NaN             NaN       NaN          NaN
+          later_none          297  0.2192     0.0807 0.0694  0.0757      -0.0900          0.0644   -0.0545       0.0505
+          later_full          263  0.2188     0.0792 0.1718  0.0705      -0.0905          0.0666    0.0479       0.0598
+      plus_other_tax          526  0.3135     0.0947 0.1136  0.0888       0.0042          0.0101   -0.0102       0.0133
+later_full_other_tax          263  0.2250     0.0803 0.1681  0.0692      -0.0843          0.0659    0.0443       0.0603
